@@ -1,0 +1,36 @@
+.kg-row {
+  background: #ffffff;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  align-items: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kg-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.kg-row .col-6 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.kg-row .col-4 {
+  font-size: 14px;
+  color: #777;
+}
+
+.kg-button {
+  width: 100%;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: transform 0.15s ease;
+}
+
+.kg-button:hover {
+  transform: scale(1.05);
+}
