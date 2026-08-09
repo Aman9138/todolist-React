@@ -1,19 +1,22 @@
+import styles from "./Todoitem.module.css";
+
 function TodoItem({ todoName, todoDate, onDeleteClick }) {
   return (
-    <div className="container">
-      <div className="row kg-row">
-        <div className="col-6">{todoName}</div>
-        <div className="col-4">{todoDate}</div>
-        <div className="col-2">
-          <button
-            type="button"
-            className="btn btn-danger kg-button"
-            onClick={() => onDeleteClick(todoName)}
-          >
-            Delete
-          </button>
-        </div>
+    <div className={styles.itemCard}>
+      <div className={styles.content}>
+        <span className={styles.name}>{todoName}</span>
+        <span className={styles.date}>
+          {todoDate ? `Due ${todoDate}` : "No due date set"}
+        </span>
       </div>
+
+      <button
+        type="button"
+        className={styles.deleteBtn}
+        onClick={() => onDeleteClick(todoName)}
+      >
+        Delete
+      </button>
     </div>
   );
 }

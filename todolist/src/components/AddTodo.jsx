@@ -1,8 +1,9 @@
 import { useState } from "react";
+import styles from "./Addtodo.module.css";
 
 function AddTodo({ onNewItem }) {
-  const [todoName, setTodoName] = useState();
-  const [dueDate, setDueDate] = useState();
+  const [todoName, setTodoName] = useState("");
+  const [dueDate, setDueDate] = useState("");
 
   const handleNameChange = (event) => {
     setTodoName(event.target.value);
@@ -13,36 +14,41 @@ function AddTodo({ onNewItem }) {
   };
 
   const handleAddButtonClicked = () => {
-    onNewItem(todoName, dueDate);
+    const trimmedName = todoName?.trim();
+    if (!trimmedName) {
+      return;
+    }
+
+    onNewItem(trimmedName, dueDate);
     setDueDate("");
     setTodoName("");
   };
 
   return (
-    <div className="container text-center">
-      <div className="row kg-row">
-        <div className="col-6">
-          <input
-            type="text"
-            placeholder="Enter Todo Here"
-            value={todoName}
-            onChange={handleNameChange}
-          />
-        </div>
-        <div className="col-4">
-          <input type="date" value={dueDate} onChange={handleDateChange} />
-        </div>
-        <div className="col-2">
-          <button
-            type="button"
-            className="btn btn-success kg-button"
-            onClick={handleAddButtonClicked}
-          >
-            Add
-          </button>
-        </div>
+    <form
+      className={styles.addForm}
+      onSubmit={(event) => {
+        event.preventDefault();
+        handleAddButtonClicked();
+      }}
+    >
+      <div className={styles.field}>
+        <input
+          type="text"
+          placeholder="What do you want to do?"
+          value={todoName}
+          onChange={handleNameChange}
+        />
       </div>
-    </div>
+
+      <div className={styles.field}>
+        <input type="date" value={dueDate} onChange={handleDateChange} />
+      </div>
+
+      <button type="submit" className={styles.addButton}>
+        Add task
+      </button>
+    </form>
   );
 }
 

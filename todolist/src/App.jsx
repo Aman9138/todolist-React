@@ -23,15 +23,25 @@ function App() {
   };
 
   return (
-    <center className="todo-container">
+    <div className="todo-container">
       <AppName />
+      <p className="subtitle">
+        Capture your tasks, set deadlines, and keep your day organized with a clean,
+        modern to-do experience.
+      </p>
+
       <AddTodo onNewItem={handleNewItem} />
-      {todoItems.length === 0 && <WelcomeMessage></WelcomeMessage>}
-      <TodoItems
-        todoItems={todoItems}
-        onDeleteClick={handleDeleteItem}
-      ></TodoItems>
-    </center>
+
+      {todoItems.length > 0 && (
+        <p className="taskSummary">
+          {todoItems.length} active task{todoItems.length > 1 ? "s" : ""}
+        </p>
+      )}
+
+      {todoItems.length === 0 && <WelcomeMessage />}
+
+      <TodoItems todoItems={todoItems} onDeleteClick={handleDeleteItem} />
+    </div>
   );
 }
 

@@ -1,11 +1,9 @@
 .itemsContainer {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
   width: 100%;
-  max-width: 600px;
-  margin: 20px auto;
-  padding: 0 10px;
+  margin-top: 18px;
 }
 
 .todoItem {
